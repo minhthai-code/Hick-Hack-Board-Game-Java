@@ -1,6 +1,5 @@
 package hickhack.model;
 
-import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.HashSet;
 import java.util.List;
@@ -10,7 +9,7 @@ import java.util.Set;
 
 public final class CornSupply {
 
-    private static final int INITIAL_COUNT = 26;
+    private static final int FARM_COUNT = 6;
 
     private final EnumMap<CornCube.CornType, Integer> remaining =
             new EnumMap<>(CornCube.CornType.class);
@@ -22,11 +21,12 @@ public final class CornSupply {
     }
 
     public CornSupply(Random random) {
-        this.random = Objects.requireNonNull(random);
+        this.random = Objects.requireNonNull(
+                random, "Random cannot be null");
 
-        for (CornCube.CornType type : CornCube.CornType.values()) {
-            remaining.put(type, INITIAL_COUNT);
-        }
+        remaining.put(CornCube.CornType.GREEN, 37);
+        remaining.put(CornCube.CornType.BLUE, 26);
+        remaining.put(CornCube.CornType.YELLOW, 15);
     }
 
     public int getRemaining(CornCube.CornType type) {
@@ -36,10 +36,16 @@ public final class CornSupply {
 
     public int getTotalRemaining() {
         int total = 0;
+
         for (int count : remaining.values()) {
             total += count;
         }
+
         return total;
+    }
+
+    public boolean canSupplyAllFarms() {
+        return getTotalRemaining() >= FARM_COUNT;
     }
 
     public CornCube takeCorn(CornCube.CornType type) {
@@ -51,32 +57,69 @@ public final class CornSupply {
         }
 
         remaining.put(type, count - 1);
+
         return new CornCube(type);
     }
 
     public CornCube takeRandomCorn() {
-        List<CornCube.CornType> available = new ArrayList<>();
+        int total = getTotalRemaining();
 
-        for (CornCube.CornType type : CornCube.CornType.values()) {
-            if (getRemaining(type) > 0) {
-                available.add(type);
-            }
-        }
-
-        if (available.isEmpty()) {
+        if (total == 0) {
             throw new IllegalStateException("Corn supply is empty");
         }
 
-        CornCube.CornType selected =
-                available.get(random.nextInt(available.size()));
+        int selectedIndex = random.nextInt(total);
 
-        return takeCorn(selected);
+        for (CornCube.CornType type : CornCube.CornType.values()) {
+
+            int count = getRemaining(type);
+
+            if (selectedIndex < count) {
+                return takeCorn(type);
+            }
+
+            selectedIndex -= count;
+        }
+
+        throw new IllegalStateException(
+                "Unable to select corn from supply");
     }
 
     public void distributeInitialCorn(List<Farm> farms) {
+        validateFarms(farms);
+
+        for (Farm farm : farms) {
+            if (!farm.getCornCubes().isEmpty()) {
+                throw new IllegalStateException(
+                        "Initial corn already present");
+            }
+        }
+
+        distributeOneCornToEachFarm(farms);
+    }
+
+    public void supplyFarms(List<Farm> farms) {
+        validateFarms(farms);
+
+        distributeOneCornToEachFarm(farms);
+    }
+
+    private void distributeOneCornToEachFarm(List<Farm> farms) {
+
+        if (!canSupplyAllFarms()) {
+            throw new IllegalStateException(
+                    "Not enough corn to supply all farms");
+        }
+
+        for (Farm farm : farms) {
+            farm.addCorn(takeRandomCorn());
+        }
+    }
+
+    private void validateFarms(List<Farm> farms) {
         Objects.requireNonNull(farms, "Farms cannot be null");
 
-        if (farms.size() != 6) {
+        if (farms.size() != FARM_COUNT) {
             throw new IllegalArgumentException(
                     "Exactly six farms are required");
         }
@@ -87,17 +130,9 @@ public final class CornSupply {
             Objects.requireNonNull(farm, "Farm cannot be null");
 
             if (!colors.add(farm.getColor())) {
-                throw new IllegalArgumentException("Duplicate farm color");
+                throw new IllegalArgumentException(
+                        "Duplicate farm color");
             }
-
-            if (!farm.getCornCubes().isEmpty()) {
-                throw new IllegalStateException(
-                        "Initial corn already present");
-            }
-        }
-
-        for (Farm farm : farms) {
-            farm.addCorn(takeRandomCorn());
         }
     }
 
