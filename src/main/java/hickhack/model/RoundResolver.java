@@ -89,4 +89,103 @@ public final class RoundResolver {
 
         return Collections.unmodifiableMap(result);
     }
+
+    public record BirdRoll(
+            Player player,
+            int diceValue,
+            int totalValue
+    ) {}
+
+    public record BirdResolution(
+            Player winner,
+            List<BirdRoll> rolls,
+            int cornCollected
+    ) {
+        public BirdResolution {
+            rolls = List.copyOf(rolls);
+        }
+    }
+
+    /**
+     * Resolves a farm containing normal birds only.
+     * Fox and fleeing-bird interactions are handled separately.
+     */
+    public BirdResolution resolveBirds(
+            FarmCards farmCards,
+            Farm farm,
+            Die die) {
+
+        Objects.requireNonNull(farmCards);
+        Objects.requireNonNull(farm);
+        Objects.requireNonNull(die);
+
+        if (!farmCards.foxes().isEmpty()
+                || !farmCards.fleeingBirds().isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Bird-only resolution cannot contain foxes or fleeing birds");
+        }
+
+        List<Map.Entry<Player, Card>> contenders =
+                new ArrayList<>(farmCards.birds());
+
+        if (contenders.isEmpty()) {
+            throw new IllegalArgumentException("No birds to resolve");
+        }
+
+        for (Map.Entry<Player, Card> entry : contenders) {
+            if (entry.getValue().getType() != Card.Type.BIRD
+                    || !entry.getValue().getColor()
+                            .equals(farm.getColor())) {
+                throw new IllegalArgumentException(
+                        "Bird card does not match the farm");
+            }
+        }
+
+        // Stable dice order, matching the old game's player-name order.
+        contenders.sort(Comparator.comparing(
+                entry -> entry.getKey().getName()));
+
+        List<BirdRoll> history = new ArrayList<>();
+
+        // One bird wins immediately, without rolling the die.
+        while (contenders.size() > 1) {
+
+            int highestTotal = Integer.MIN_VALUE;
+            List<Map.Entry<Player, Card>> leaders = new ArrayList<>();
+
+            for (Map.Entry<Player, Card> contender : contenders) {
+
+                int diceValue = die.roll();
+                int total = contender.getValue().getValue()
+                        + diceValue;
+
+                history.add(new BirdRoll(
+                        contender.getKey(), diceValue, total));
+
+                if (total > highestTotal) {
+                    highestTotal = total;
+                    leaders.clear();
+                    leaders.add(contender);
+                } else if (total == highestTotal) {
+                    leaders.add(contender);
+                }
+            }
+
+            // Only tied leaders continue to the next dice round.
+            contenders = leaders;
+        }
+
+        Player winner = contenders.get(0).getKey();
+
+        // Transfer corn exactly once from farm to winner.
+        List<CornCube> collected = farm.takeAllCorn();
+
+        for (CornCube cube : collected) {
+            winner.addToScore(cube);
+        }
+
+        return new BirdResolution(
+                winner, history, collected.size());
+    }
+
 }
