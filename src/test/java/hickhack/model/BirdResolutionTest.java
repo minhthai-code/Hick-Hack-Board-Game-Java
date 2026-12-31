@@ -2,6 +2,7 @@ package hickhack.model;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Random;
 import org.junit.jupiter.api.Test;
@@ -111,6 +112,79 @@ class BirdResolutionTest {
                 scriptedDie()
             ));
     }
+
+
+    @Test
+    void agreedSharingDistributesCornWithoutDice() {
+        Player alice = new Player("Alice");
+        Player bob = new Player("Bob");
+        Farm farm = new Farm("Red");
+
+        CornCube green = new CornCube(CornCube.CornType.GREEN);
+        CornCube yellow = new CornCube(CornCube.CornType.YELLOW);
+
+        farm.addCorn(green);
+        farm.addCorn(yellow);
+
+        var grouped = resolver.groupSelectedCards(Map.of(
+                alice, new Card(Card.Type.BIRD, 3, "Red"),
+                bob, new Card(Card.Type.BIRD, 5, "Red")
+        ));
+
+        var shares = resolver.resolveBirdsByAgreement(
+                grouped.get(RoundResolver.FarmId.RED),
+                farm,
+                Map.of(
+                        alice, List.of(green),
+                        bob, List.of(yellow)
+                )
+        );
+
+        assertEquals(1, alice.calculateScore());
+        assertEquals(3, bob.calculateScore());
+        assertTrue(farm.getCornCubes().isEmpty());
+
+        assertEquals(List.of(green), shares.get(alice));
+        assertEquals(List.of(yellow), shares.get(bob));
+
+        assertThrows(UnsupportedOperationException.class,
+                () -> shares.get(alice).clear());
+    }
+
+    @Test
+    void invalidAgreementDoesNotRemoveCorn() {
+        Player alice = new Player("Alice");
+        Player bob = new Player("Bob");
+        Farm farm = new Farm("Blue");
+
+        CornCube green = new CornCube(CornCube.CornType.GREEN);
+        CornCube blue = new CornCube(CornCube.CornType.BLUE);
+
+        farm.addCorn(green);
+        farm.addCorn(blue);
+
+        var grouped = resolver.groupSelectedCards(Map.of(
+                alice, new Card(Card.Type.BIRD, 3, "Blue"),
+                bob, new Card(Card.Type.BIRD, 4, "Blue")
+        ));
+
+        // Invalid: both players try to take the same cube.
+        assertThrows(IllegalArgumentException.class,
+                () -> resolver.resolveBirdsByAgreement(
+                        grouped.get(RoundResolver.FarmId.BLUE),
+                        farm,
+                        Map.of(
+                                alice, List.of(green),
+                                bob, List.of(green)
+                        )
+                )
+        );
+
+        assertEquals(2, farm.getCornCubes().size());
+        assertEquals(0, alice.calculateScore());
+        assertEquals(0, bob.calculateScore());
+    }
+
 
     private Die scriptedDie(int... values) {
         Random random = new Random() {

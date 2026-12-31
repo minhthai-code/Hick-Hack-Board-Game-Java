@@ -187,5 +187,93 @@ public final class RoundResolver {
         return new BirdResolution(
                 winner, history, collected.size());
     }
+    /**
+     * Distributes corn according to an agreement between Bird players.
+     * Every corn cube must be allocated exactly once.
+     * No dice are rolled when players reach an agreement.
+     */
+    public Map<Player, List<CornCube>> resolveBirdsByAgreement(
+            FarmCards farmCards,
+            Farm farm,
+            Map<Player, List<CornCube>> agreedShares) {
 
+        Objects.requireNonNull(farmCards);
+        Objects.requireNonNull(farm);
+        Objects.requireNonNull(agreedShares);
+
+        if (farmCards.birds().size() < 2
+                || !farmCards.foxes().isEmpty()
+                || !farmCards.fleeingBirds().isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Agreement requires multiple normal Birds only");
+        }
+
+        Map<Player, List<CornCube>> shares = new LinkedHashMap<>();
+
+        // Verify that all participants are eligible Birds.
+        for (Map.Entry<Player, Card> entry : farmCards.birds()) {
+            Player player = entry.getKey();
+            Card card = entry.getValue();
+
+            if (card.getType() != Card.Type.BIRD
+                    || !card.getColor().equals(farm.getColor())) {
+                throw new IllegalArgumentException(
+                        "Bird card does not match the farm");
+            }
+
+            if (!agreedShares.containsKey(player)) {
+                throw new IllegalArgumentException(
+                        "Missing agreement for a Bird player");
+            }
+
+            shares.put(
+                    player,
+                    List.copyOf(Objects.requireNonNull(
+                            agreedShares.get(player)))
+            );
+        }
+
+        if (shares.size() != agreedShares.size()) {
+            throw new IllegalArgumentException(
+                    "Agreement contains an unknown player");
+        }
+
+        // Check the actual corn cubes, not just their quantities.
+        Map<CornCube, Integer> available =
+                new java.util.IdentityHashMap<>();
+
+        for (CornCube cube : farm.getCornCubes()) {
+            available.merge(cube, 1, Integer::sum);
+        }
+
+        for (List<CornCube> allocation : shares.values()) {
+            for (CornCube cube : allocation) {
+                int remaining = available.getOrDefault(cube, 0);
+
+                if (remaining == 0) {
+                    throw new IllegalArgumentException(
+                            "Corn is duplicated or not in this farm");
+                }
+
+                available.put(cube, remaining - 1);
+            }
+        }
+
+        if (available.values().stream().anyMatch(n -> n != 0)) {
+            throw new IllegalArgumentException(
+                    "Agreement must distribute all available corn");
+        }
+
+        // Mutate game state only after validation succeeds.
+        farm.takeAllCorn();
+
+        for (Map.Entry<Player, List<CornCube>> entry
+                : shares.entrySet()) {
+            for (CornCube cube : entry.getValue()) {
+                entry.getKey().addToScore(cube);
+            }
+        }
+
+        return Collections.unmodifiableMap(shares);
+    }
 }
