@@ -2,33 +2,70 @@
 
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane styleClass="screen" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="hickhack.controller.GameController">
-    <top>
-        <HBox alignment="CENTER_LEFT" spacing="20">
-            <Button fx:id="backButton" cancelButton="true" onAction="#handleBack" text="Back" />
-            <Label fx:id="statusLabel" styleClass="subtitle" text="Game board" />
-        </HBox>
-    </top>
-    <center>
-        <GridPane fx:id="farmGrid" styleClass="farm-grid" alignment="CENTER" hgap="10" vgap="10" />
-    </center>
-    <right>
-        <VBox alignment="CENTER" spacing="20">
-            <Label styleClass="pile" text="Card Deck" />
-            <Label styleClass="pile" text="Discard Pile" />
-            <Label styleClass="pile" text="Corn Supply" />
-        </VBox>
-    </right>
-    <bottom>
-        <VBox alignment="CENTER" spacing="10">
-            <Label text="The current player's hand will appear here." />
-            <HBox fx:id="handBox" alignment="CENTER" spacing="10" />
-            <Button fx:id="previewWinnerButton" onAction="#handlePreviewWinner" text="Preview Winner Screen" />
-        </VBox>
-    </bottom>
-</BorderPane>
+<StackPane styleClass="screen" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="hickhack.controller.GameController">
+    <BorderPane>
+        <top>
+            <HBox alignment="CENTER_LEFT" spacing="20">
+                <Button fx:id="backButton" cancelButton="true" onAction="#handleBack" text="Back" />
+                <Label fx:id="statusLabel" styleClass="subtitle" text="Game board" />
+            </HBox>
+        </top>
+        <left>
+            <!-- As wide as the right column, so the farms sit in the middle of the window. -->
+            <Region styleClass="side" />
+        </left>
+        <center>
+            <GridPane fx:id="farmGrid" minWidth="0" minHeight="0" styleClass="farm-grid" alignment="CENTER" hgap="10" vgap="10" />
+        </center>
+        <right>
+            <VBox alignment="CENTER" spacing="10" styleClass="side">
+                <VBox fx:id="playersBox" styleClass="players" />
+                <Label fx:id="deckLabel" styleClass="pile" text="Card Deck" />
+                <Label fx:id="discardLabel" styleClass="pile" text="Discard Pile" />
+                <Label fx:id="supplyLabel" styleClass="pile" text="Corn Supply" />
+            </VBox>
+        </right>
+        <bottom>
+            <StackPane styleClass="action-area">
+                <VBox fx:id="previewPane" alignment="CENTER" spacing="10">
+                    <Label styleClass="message" text="The game engine is not connected yet." />
+                    <Button fx:id="previewWinnerButton" onAction="#handlePreviewWinner" text="Preview Winner Screen" />
+                </VBox>
+                <VBox fx:id="coverPane" alignment="CENTER" spacing="15">
+                    <Label fx:id="coverLabel" styleClass="subtitle" />
+                    <Label styleClass="message" text="No peeking, everyone else!" />
+                    <Button fx:id="readyButton" styleClass="primary" onAction="#handleReady" text="Show My Cards" />
+                </VBox>
+                <VBox fx:id="handPane" alignment="CENTER" spacing="8">
+                    <FlowPane fx:id="handBox" alignment="CENTER" hgap="8" vgap="8" />
+                    <HBox alignment="CENTER" spacing="20">
+                        <Label fx:id="messageLabel" styleClass="message" />
+                        <Button fx:id="confirmButton" styleClass="primary" onAction="#handleConfirm" text="Send Them Out!" />
+                    </HBox>
+                </VBox>
+                <HBox fx:id="resultPane" alignment="CENTER" spacing="20">
+                    <VBox fx:id="diceBox" alignment="CENTER" spacing="6">
+                        <Label fx:id="diceLabel" styleClass="message" />
+                    </VBox>
+                    <ScrollPane fx:id="resultScroll" fitToWidth="true" HBox.hgrow="ALWAYS">
+                        <VBox fx:id="resultBox" styleClass="results" />
+                    </ScrollPane>
+                    <Button fx:id="skipButton" onAction="#handleSkip" text="Skip" />
+                    <Button fx:id="continueButton" styleClass="primary" onAction="#handleContinue" text="Next Round" />
+                </HBox>
+            </StackPane>
+        </bottom>
+    </BorderPane>
+    <Pane fx:id="flightLayer" />
+    <Label fx:id="bannerLabel" styleClass="banner" />
+</StackPane>

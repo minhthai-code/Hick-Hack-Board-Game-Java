@@ -1,55 +1,93 @@
 .screen {
-    -fx-background-color: #f5f5f5;
-    -fx-padding: 20;
+    -fx-background-color: radial-gradient(center 50% 45%, radius 75%, #24407a, #1a2f5c 50%, #0c1a33);
+    -fx-padding: 24;
     -fx-font-size: 15px;
 }
 
 .title {
+    -fx-font-family: "Georgia";
     -fx-font-size: 36px;
     -fx-font-weight: bold;
-    -fx-text-fill: #333333;
+    -fx-text-fill: #f3b548;
 }
 
 .subtitle {
+    -fx-font-family: "Georgia";
     -fx-font-size: 22px;
+    -fx-text-fill: #f3e3bd;
 }
 
 .section-title {
     -fx-font-size: 20px;
     -fx-font-weight: bold;
+    -fx-text-fill: #f3b548;
 }
 
 .rules {
+    -fx-background-color: #15264a;
     -fx-padding: 20;
 }
 
 .button {
-    -fx-background-color: #b84300;
-    -fx-text-fill: white;
-    -fx-font-size: 16px;
-    -fx-font-weight: bold;
+    -fx-background-color: #8c9bbb, #2a3f6c;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 20;
+    -fx-text-fill: #f4f1e6;
+    -fx-font-size: 15px;
+    -fx-padding: 8 18 8 18;
     -fx-cursor: hand;
 }
 
 .button:hover,
 .button:focused {
-    -fx-background-color: #8f3400;
+    -fx-background-color: #f3b548, #38528a;
+}
+
+.button:disabled {
+    -fx-opacity: 0.45;
+}
+
+.button.primary {
+    -fx-background-color: #ffe08a, linear-gradient(to bottom, #f9c95a, #dd9a26);
+    -fx-background-insets: 0, 2;
+    -fx-text-fill: #2a1c05;
+    -fx-font-weight: bold;
+}
+
+.button.primary:hover,
+.button.primary:focused {
+    -fx-background-color: #fff3c4, linear-gradient(to bottom, #ffdb80, #ecab38);
+    -fx-effect: dropshadow(gaussian, rgba(249, 201, 90, 0.6), 12, 0.3, 0, 0);
+}
+
+.button.link {
+    -fx-background-color: transparent;
+    -fx-padding: 4 0 4 0;
+    -fx-text-fill: #d5dbea;
+}
+
+.button.link:hover,
+.button.link:focused {
+    -fx-underline: true;
+    -fx-text-fill: #f3b548;
 }
 
 .farm-grid {
-    -fx-padding: 20;
+    -fx-padding: 8 0 8 0;
 }
 
-.main-menu-button {
+.side {
+    -fx-min-width: 180;
     -fx-pref-width: 180;
+    -fx-max-width: 180;
 }
 
 .farm {
-    -fx-background-color: white;
+    -fx-background-color: linear-gradient(to bottom, #d8f0fa 0%, #f4fbf0 40%, #c5e08a 55%, #9cc95c 100%);
+    -fx-background-radius: 14;
+    -fx-border-radius: 10;
     -fx-border-width: 5;
-    -fx-pref-width: 200;
-    -fx-pref-height: 170;
-    -fx-padding: 10;
+    -fx-padding: 5;
 }
 
 .farm-name {
@@ -64,11 +102,15 @@
 .farm-orange { -fx-border-color: #ef6c00; }
 
 .pile {
-    -fx-border-color: #333333;
-    -fx-border-width: 2;
-    -fx-padding: 20;
+    -fx-background-color: #6f80a6, #15264a;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 10;
+    -fx-text-fill: #f3e3bd;
+    -fx-font-weight: bold;
+    -fx-padding: 6;
     -fx-alignment: center;
-    -fx-pref-width: 140;
+    -fx-text-alignment: center;
+    -fx-pref-width: 180;
 }
 
 .rank,
@@ -79,3 +121,227 @@
 .rank-winner {
     -fx-font-weight: bold;
 }
+
+.players {
+    -fx-background-color: #6f80a6, #15264a;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 10;
+    -fx-padding: 8;
+    -fx-pref-width: 180;
+    -fx-spacing: 3;
+}
+
+.player-current {
+    -fx-font-weight: bold;
+    -fx-background-color: #f3b548;
+    -fx-background-radius: 4;
+    -fx-text-fill: #2a1c05;
+}
+
+.action-area {
+    -fx-min-height: 220;
+    -fx-pref-height: 220;
+    -fx-max-height: 220;
+}
+
+.farm .farm-cards,
+.farm .farm-cards > .viewport {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+
+
+.played-card {
+    -fx-font-size: 12px;
+    -fx-padding: 1 5 1 5;
+    -fx-background-color: #fff8e6;
+    -fx-background-radius: 4;
+}
+
+
+.card {
+    -fx-background-insets: 0;
+    -fx-background-radius: 9;
+    -fx-border-width: 0;
+    -fx-text-fill: #222222;
+    -fx-padding: 6;
+    -fx-min-width: 104;
+    -fx-pref-width: 104;
+    -fx-pref-height: 154;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.45), 8, 0.2, 1, 3);
+}
+
+.card.farm-red { -fx-background-color: linear-gradient(to bottom right, #e8492f, #c92a1a); }
+.card.farm-blue { -fx-background-color: linear-gradient(to bottom right, #8cc4ec, #5a9fd6); }
+.card.farm-green { -fx-background-color: linear-gradient(to bottom right, #92b53a, #6c9326); }
+.card.farm-yellow { -fx-background-color: linear-gradient(to bottom right, #f6e21f, #dcbf0c); }
+.card.farm-purple { -fx-background-color: linear-gradient(to bottom right, #b983bd, #955b9c); }
+.card.farm-orange { -fx-background-color: linear-gradient(to bottom right, #f08a30, #d06a14); }
+
+/* The wavy inner edge gives the cards the same hand-painted frame as the farms. */
+.card-face {
+    -fx-shape: "M1.5 6.6 Q3.0 2.6 6.7 1.8 Q10.3 1.0 14.0 1.2 Q17.7 1.4 21.3 1.0 Q25.0 0.6 28.7 0.3 Q32.3 0.0 36.0 0.0 Q39.7 0.0 43.3 1.7 Q47.0 3.4 50.7 1.7 Q54.3 0.0 58.0 1.3 Q61.7 2.6 65.3 3.0 Q69.0 3.4 72.7 1.7 Q76.3 0.0 80.0 1.7 Q83.7 3.4 88.3 3.2 Q93.0 3.0 93.5 6.8 Q94.0 10.6 94.0 14.3 Q94.0 18.1 93.3 21.9 Q92.6 25.7 92.6 29.4 Q92.6 33.2 93.3 37.0 Q94.0 40.8 93.5 44.6 Q93.0 48.3 93.5 52.1 Q94.0 55.9 92.3 59.7 Q90.6 63.4 91.6 67.2 Q92.6 71.0 93.3 74.8 Q94.0 78.6 92.3 82.3 Q90.6 86.1 92.3 89.9 Q94.0 93.7 93.5 97.4 Q93.0 101.2 93.2 105.0 Q93.4 108.8 93.4 112.6 Q93.4 116.3 92.0 120.1 Q90.6 123.9 92.3 127.7 Q94.0 131.4 92.5 135.0 Q91.0 138.6 87.3 138.6 Q83.7 138.6 80.0 139.6 Q76.3 140.6 72.7 141.3 Q69.0 142.0 65.3 141.5 Q61.7 141.0 58.0 141.5 Q54.3 142.0 50.7 140.3 Q47.0 138.6 43.3 139.8 Q39.7 141.0 36.0 140.2 Q32.3 139.4 28.7 140.0 Q25.0 140.6 21.3 140.8 Q17.7 141.0 14.0 139.8 Q10.3 138.6 5.2 138.8 Q0.0 139.0 1.7 135.2 Q3.4 131.4 3.0 127.7 Q2.6 123.9 3.0 120.1 Q3.4 116.3 2.0 112.6 Q0.6 108.8 0.8 105.0 Q1.0 101.2 0.5 97.4 Q0.0 93.7 1.7 89.9 Q3.4 86.1 3.4 82.3 Q3.4 78.6 2.0 74.8 Q0.6 71.0 0.8 67.2 Q1.0 63.4 1.8 59.7 Q2.6 55.9 1.3 52.1 Q0.0 48.3 1.7 44.6 Q3.4 40.8 2.0 37.0 Q0.6 33.2 0.3 29.4 Q0.0 25.7 1.7 21.9 Q3.4 18.1 1.7 14.3 Q0.0 10.6 1.5 6.6 Z";
+    -fx-background-color: #2b1d14, #fffdf5;
+    -fx-background-insets: 0, 1.5;
+    -fx-padding: 4 6 5 6;
+}
+
+.card:hover { -fx-scale-x: 1.04; -fx-scale-y: 1.04; }
+
+.card:focused .card-face { -fx-background-color: #2b1d14, #fff3c4; }
+
+.card:selected {
+    -fx-translate-y: -8;
+    -fx-effect: dropshadow(gaussian, #ffd34d, 18, 0.7, 0, 0);
+}
+
+.card:selected .card-face { -fx-background-color: #2b1d14, #ffeeb0; }
+
+.card-type { -fx-font-size: 12px; -fx-font-weight: bold; }
+.card-art {
+    -fx-background-color: linear-gradient(to bottom, #d8f0fa 0%, #f4fbf0 60%, #b5d878 75%);
+    -fx-background-radius: 6;
+    -fx-min-height: 74;
+    -fx-pref-width: 80;
+}
+
+.card-value { -fx-font-family: "Georgia"; -fx-font-size: 22px; -fx-font-weight: bold; }
+.card-color { -fx-font-size: 11px; }
+
+.results {
+    -fx-background-color: #15264a;
+    -fx-padding: 10;
+    -fx-spacing: 3;
+}
+
+.result,
+.player,
+.rank,
+.rules .label { -fx-text-fill: #f4f1e6; }
+.rules .section-title,
+.rank-winner,
+.result-title { -fx-font-weight: bold; -fx-text-fill: #f3b548; }
+.result-gain { -fx-text-fill: #a8e08f; -fx-font-weight: bold; }
+
+
+.message {
+    -fx-text-fill: #f4f1e6;
+}
+
+.panel {
+    -fx-background-color: #6f80a6, #15264a;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 10;
+    -fx-padding: 16;
+}
+
+.scroll-pane { -fx-background-color: #6f80a6, #15264a; }
+.scroll-pane > .viewport { -fx-background-color: #15264a; }
+
+.menu { -fx-pref-width: 270; -fx-max-width: 270; }
+
+.cover {
+    -fx-background-color: #f3e9cf;
+    -fx-background-radius: 4;
+    -fx-padding: 7;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.6), 24, 0.2, 6, 10);
+}
+
+.game-title {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 62px;
+    -fx-font-weight: bold;
+    -fx-text-fill: linear-gradient(to bottom, #ffd98a, #d98f2b);
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 4, 0.3, 2, 3);
+}
+
+.gold-line {
+    -fx-background-color: linear-gradient(to right, #f3b548, transparent);
+    -fx-min-height: 2;
+    -fx-max-height: 2;
+}
+
+.edition { -fx-font-size: 16px; -fx-text-fill: #f4f1e6; }
+.tagline { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #f4f1e6; }
+.hint { -fx-font-size: 12px; -fx-text-fill: #b9c3d9; }
+
+.text-field {
+    -fx-background-color: #6f80a6, #15264a;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 10;
+    -fx-text-fill: #f4f1e6;
+    -fx-prompt-text-fill: #b9c3d9;
+    -fx-highlight-fill: #dd9a26;
+    -fx-padding: 9 14 9 14;
+}
+
+.text-field:focused { -fx-background-color: #f3b548, #15264a; }
+
+.count-button {
+    -fx-background-color: #8c9bbb, #2a3f6c;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 24;
+    -fx-text-fill: #f4f1e6;
+    -fx-font-weight: bold;
+    -fx-min-width: 48;
+    -fx-min-height: 48;
+    -fx-cursor: hand;
+}
+
+.count-button:focused { -fx-background-color: #f3b548, #38528a; }
+
+.count-button:selected {
+    -fx-background-color: #ffe08a, linear-gradient(to bottom, #f9c95a, #dd9a26);
+    -fx-text-fill: #2a1c05;
+}
+
+.error { -fx-text-fill: #ffb3a8; -fx-font-weight: bold; }
+
+.farm.farm-picture {
+    -fx-background-color: transparent;
+    -fx-background-size: 100% 100%;
+    -fx-background-position: center;
+    -fx-background-repeat: no-repeat;
+    -fx-border-color: transparent;
+    -fx-padding: 18 14 16 14;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.55), 12, 0.2, 2, 5);
+}
+
+.banner {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 84px;
+    -fx-font-weight: bold;
+    -fx-text-fill: linear-gradient(to bottom, #ffe9a8, #e79a2c);
+    -fx-background-color: rgba(8, 18, 40, 0.75);
+    -fx-background-radius: 24;
+    -fx-padding: 14 50 20 50;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.8), 20, 0.4, 0, 4);
+}
+
+.card-back {
+    -fx-background-color: #f3b548, #1a2f5c, #f3b548, #24407a;
+    -fx-background-insets: 0, 4, 8, 9.5;
+    -fx-background-radius: 10, 7, 5, 4;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 10, 0.2, 2, 4);
+}
+
+.card-back-title {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f3b548;
+}
+
+/* A picture already has its own frame. */
+.card.card-photo {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-min-width: 96;
+    -fx-pref-width: 96;
+    -fx-pref-height: 160;
+}
+
+.card-back-photo { -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 10, 0.2, 2, 4); }

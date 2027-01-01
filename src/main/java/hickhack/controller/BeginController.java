@@ -1,9 +1,14 @@
 package hickhack.controller;
 
 import javafx.fxml.FXML;
+import javafx.scene.layout.StackPane;
 
 /** Controls the main menu. */
 public final class BeginController {
+
+    private static final double COVER_SIZE = 400;
+
+    @FXML private StackPane coverBox;
 
     private ScreenNavigator navigator;
 
@@ -12,8 +17,13 @@ public final class BeginController {
     }
 
     @FXML
+    private void initialize() {
+        coverBox.getChildren().add(Artwork.cover(COVER_SIZE));
+    }
+
+    @FXML
     private void handleStartGame() {
-        navigator.showGame();
+        navigator.showSetup();
     }
 
     @FXML

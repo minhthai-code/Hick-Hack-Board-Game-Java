@@ -5,6 +5,7 @@ import java.net.URL;
 import java.util.List;
 import java.util.Objects;
 import java.util.function.Consumer;
+import java.util.function.Function;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javafx.fxml.FXMLLoader;
@@ -23,19 +24,32 @@ public final class ScreenNavigator {
     private static final String RESOURCE_ROOT = "/hickhack/resources/";
     private static final double DEFAULT_WIDTH = 1100;
     private static final double DEFAULT_HEIGHT = 750;
-    private static final double MIN_WIDTH = 850;
-    private static final double MIN_HEIGHT = 650;
+    private static final double MIN_WIDTH = 950;
+    private static final double MIN_HEIGHT = 720;
 
     private final Stage stage;
+    private final Function<List<String>, GameSession> newGame;
+    private List<String> playerNames = List.of("Player 1", "Player 2", "Player 3");
     private Scene scene;
+
+    /**
+     * Creates a navigator without a game engine. The game screen then shows an empty board.
+     *
+     * @param stage the application window
+     */
+    public ScreenNavigator(Stage stage) {
+        this(stage, null);
+    }
 
     /**
      * Creates a navigator for the given window.
      *
      * @param stage the application window
+     * @param newGame creates a fresh game for the given player names, or null if there is none
      */
-    public ScreenNavigator(Stage stage) {
+    public ScreenNavigator(Stage stage, Function<List<String>, GameSession> newGame) {
         this.stage = Objects.requireNonNull(stage, "Stage cannot be null");
+        this.newGame = newGame;
     }
 
     /** Shows the main menu. */
@@ -43,9 +57,38 @@ public final class ScreenNavigator {
         show("begin.fxml", "Hick Hack", (BeginController c) -> c.setNavigator(this));
     }
 
-    /** Shows a new game screen. */
+    /** Shows the screen where players enter their names. */
+    public void showSetup() {
+        show(
+                "setup.fxml",
+                "Hick Hack - New Game",
+                (SetupController c) -> {
+                    c.setNavigator(this);
+                    c.setNames(playerNames);
+                });
+    }
+
+    /**
+     * Starts a new game. Play Again reuses the same names.
+     *
+     * @param names the names of the 2 to 6 players in turn order
+     */
+    public void startGame(List<String> names) {
+        playerNames = List.copyOf(names);
+        showGame();
+    }
+
+    /** Shows a new game with the current player names. */
     public void showGame() {
-        show("game.fxml", "Hick Hack - Game", (GameController c) -> c.setNavigator(this));
+        show(
+                "game.fxml",
+                "Hick Hack - Game",
+                (GameController c) -> {
+                    c.setNavigator(this);
+                    if (newGame != null) {
+                        c.setSession(newGame.apply(playerNames));
+                    }
+                });
     }
 
     /** Shows the rules screen. */
