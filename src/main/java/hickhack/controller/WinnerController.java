@@ -4,6 +4,7 @@ import java.util.Comparator;
 import java.util.List;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
 /** Controls the winner screen and shows the ranking of 2 to 6 players. */
@@ -11,11 +12,17 @@ public final class WinnerController {
 
     @FXML private Label titleLabel;
     @FXML private VBox rankingBox;
+    @FXML private StackPane artBox;
 
     private ScreenNavigator navigator;
 
     void setNavigator(ScreenNavigator navigator) {
         this.navigator = navigator;
+    }
+
+    @FXML
+    private void initialize() {
+        artBox.getChildren().add(Artwork.winnerBird());
     }
 
     /**
@@ -39,8 +46,8 @@ public final class WinnerController {
                         .toList();
         titleLabel.setText(
                 winners.size() == 1
-                        ? "The winner is " + winners.get(0)
-                        : "Tie: " + String.join(", ", winners));
+                        ? winners.get(0) + " rules the barnyard!"
+                        : "It's a tie! " + String.join(" & ", winners));
 
         rankingBox.getChildren().clear();
         int rank = 1;
