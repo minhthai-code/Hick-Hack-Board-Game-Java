@@ -99,3 +99,42 @@ Hick-Hack-Board-Game-Java/
 | Persistence | JSON via Jackson, `java.nio.file` streams | Streams & files rubric line; human-readable saves |
 | Desktop packaging | `jpackage` | JDK tool; Linux + Windows installers (Windows built on Windows) |
 | CI | GitHub Actions (`mvn verify` on JDK 21) | Runs on every PR; branch protection requires the check |
+
+## Grading criteria & evidence map
+
+> Owner: Quoc · Reviewer: Minh Thai · Issue: [issue 11](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/issues/11)
+
+This section lists the course grading categories and the concrete evidence
+that demonstrates each one. Update it whenever a PR that adds evidence is
+merged.
+
+**Points:** the official point values are not recorded in this repository
+yet. Every `TBC` below must be replaced with the value from the course
+handout before HHD-003 is closed.
+
+**Status values**
+
+- **DONE** — the evidence is merged to `develop`.
+- **PARTIAL** — some evidence is merged; the listed follow-up tasks add the
+  rest.
+- **PENDING** — nothing is merged yet; the listed follow-up tasks add it. An
+  open PR still counts as PENDING.
+
+| Criterion | Points | Status | Evidence so far | Follow-up tasks |
+|---|---:|---|---|---|
+| Runnable Program | TBC | PENDING | None merged | [issue 14](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/issues/14) (Maven project), [issue 15](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/issues/15) (entry point), [issue 16](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/issues/16) (screens), [issue 38](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/issues/38) (full GUI match), [issue 46](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/issues/46) (installers), [issue 47](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/issues/47) (release smoke test) |
+| Milestones | TBC | PARTIAL | [Sprint structure and contributions](../03-team-development/team-guide.md), [PR 57](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/pull/57), [PR 58](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/pull/58), [PR 59](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/pull/59), [PR 63](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/pull/63) | [issue 38](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/issues/38) (playtest), [issue 43](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/issues/43) (milestone records), [issue 48](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/issues/48) (`docs/COURSE_MILESTONES.md`) |
+| Object Orientation | TBC | PENDING | In review: `Card`, `Player`, `Farm`, `Die`, `CornCube` ([PR 62](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/pull/62)), `RoundResolver` ([PR 65](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/pull/65), [PR 66](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/pull/66)), `GameState` ([PR 68](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/pull/68)) | [issue 19](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/issues/19) (`Game`), [issue 27](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/issues/27) (fox resolution), [issue 32](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/issues/32) (`ScoreCalculator`) |
+| Collections | TBC | PENDING | In review: `Deck` ([PR 67](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/pull/67), [PR 69](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/pull/69)), `CornSupply` with `EnumMap` ([PR 64](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/pull/64)), farm grouping with `Map` and `List` ([PR 65](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/pull/65)), discard pile ([PR 68](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/pull/68)) | [issue 20](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/issues/20), [issue 21](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/issues/21), [issue 24](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/issues/24), [issue 29](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/issues/29), [issue 30](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/issues/30) |
+| Exception handling | TBC | PENDING | In review: input validation in the models ([PR 62](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/pull/62)) and `CornSupply` ([PR 64](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/pull/64)) | [issue 39](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/issues/39) (`InvalidGameActionException`), [issue 40](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/issues/40) (invalid save files) |
+| Streams & Files | TBC | PENDING | None merged | [issue 40](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/issues/40) (`GameSaveService`), [issue 41](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/issues/41) (`BackgroundSaveService`) |
+| Threads | TBC | PENDING | None merged | [issue 41](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/issues/41) (background save/load), [issue 36](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/issues/36) (non-blocking dice animation) |
+| Clean Code | TBC | PENDING | Conventions only: [folder layout and technology decisions](#project-structure--technology-decisions). In review: unit tests in [PR 62](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/pull/62), [PR 64](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/pull/64), [PR 65](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/pull/65), [PR 66](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/pull/66), [PR 67](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/pull/67), [PR 68](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/pull/68), [PR 69](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/pull/69) | [issue 42](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/issues/42) (test suite), [issue 44](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/issues/44) (SonarQube), [issue 45](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/issues/45) (Spotless, JaCoCo) |
+| Documentation | TBC | PARTIAL | [Project handbook](project-handbook.md), [game rules](../02-game-rules/game-rules.md), [team guide](../03-team-development/team-guide.md) | [issue 43](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/issues/43) (JavaDoc, UML, user and technical docs), [issue 48](https://github.com/minhthai-code/Hick-Hack-Board-Game-Java/issues/48) (submission documents) |
+
+### Keeping the map current
+
+1. When a PR is merged, its author moves the evidence out of "In review" and
+   adds the class, test file or document path.
+2. Set the status to DONE only when the evidence covers the whole criterion.
+3. The reviewer checks that every path and link in the changed row opens.
