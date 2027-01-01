@@ -1,0 +1,81 @@
+.screen {
+    -fx-background-color: #f5f5f5;
+    -fx-padding: 20;
+    -fx-font-size: 15px;
+}
+
+.title {
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333333;
+}
+
+.subtitle {
+    -fx-font-size: 22px;
+}
+
+.section-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.rules {
+    -fx-padding: 20;
+}
+
+.button {
+    -fx-background-color: #b84300;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.button:hover,
+.button:focused {
+    -fx-background-color: #8f3400;
+}
+
+.farm-grid {
+    -fx-padding: 20;
+}
+
+.main-menu-button {
+    -fx-pref-width: 180;
+}
+
+.farm {
+    -fx-background-color: white;
+    -fx-border-width: 5;
+    -fx-pref-width: 200;
+    -fx-pref-height: 170;
+    -fx-padding: 10;
+}
+
+.farm-name {
+    -fx-font-weight: bold;
+}
+
+.farm-red { -fx-border-color: #c62828; }
+.farm-blue { -fx-border-color: #1565c0; }
+.farm-green { -fx-border-color: #2e7d32; }
+.farm-yellow { -fx-border-color: #f9a825; }
+.farm-purple { -fx-border-color: #6a1b9a; }
+.farm-orange { -fx-border-color: #ef6c00; }
+
+.pile {
+    -fx-border-color: #333333;
+    -fx-border-width: 2;
+    -fx-padding: 20;
+    -fx-alignment: center;
+    -fx-pref-width: 140;
+}
+
+.rank,
+.rank-winner {
+    -fx-font-size: 20px;
+}
+
+.rank-winner {
+    -fx-font-weight: bold;
+}
