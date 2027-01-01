@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane styleClass="screen" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="hickhack.controller.RulesController">
+    <top>
+        <Button fx:id="backButton" cancelButton="true" onAction="#handleBack" text="Back" />
+    </top>
+    <center>
+        <ScrollPane fitToWidth="true">
+            <VBox spacing="10" styleClass="rules">
+                <Label styleClass="section-title" text="Goal" />
+                <Label text="Score the most points by collecting corn and capturing birds." wrapText="true" />
+                <Label styleClass="section-title" text="Setup" />
+                <Label text="4-6 players: 5 cards each. 2-3 players: 6 cards each." wrapText="true" />
+                <Label text="Keep your hand hidden from the other players." wrapText="true" />
+                <Label styleClass="section-title" text="Each round" />
+                <Label text="1. One random corn cube is added to each of the six farms." wrapText="true" />
+                <Label text="2. Everyone secretly selects cards: one card with 4-6 players, two cards with 2-3 players." wrapText="true" />
+                <Label text="3. All cards are revealed at the same time. Each card goes to the farm of its color." wrapText="true" />
+                <Label text="4. Each farm is resolved, then players draw back the number of cards they played." wrapText="true" />
+                <Label text="With 2-3 players, you cannot play a Bird and a Fox of the same color in one round." wrapText="true" />
+                <Label styleClass="section-title" text="Birds" />
+                <Label text="A single Bird with no Fox takes all the corn." wrapText="true" />
+                <Label text="Several Birds may agree on how to share the corn. Without an agreement, each rolls the die and adds the card value. The highest total takes all the corn. Tied leaders roll again." wrapText="true" />
+                <Label styleClass="section-title" text="Foxes" />
+                <Label text="A Fox captures every Bird at its farm and never takes corn." wrapText="true" />
+                <Label text="Several Foxes roll the die and add the card value. The highest total captures all the Birds. Tied leaders roll again." wrapText="true" />
+                <Label styleClass="section-title" text="Fleeing Bird" />
+                <Label text="Alone at a farm, it takes all the corn." wrapText="true" />
+                <Label text="With other animals, it takes one Green corn cube if there is one. A Fox can still capture it, which costs the Fox player 2 points." wrapText="true" />
+                <Label styleClass="section-title" text="Scoring and end of game" />
+                <Label text="Green corn: 1 point. Blue corn: 2 points. Yellow corn: 3 points." wrapText="true" />
+                <Label text="Captured cards are worth their printed value. Cards left in your hand do not count." wrapText="true" />
+                <Label text="The game ends after the last round in which every farm can receive a corn cube. Equal top scores are a tie." wrapText="true" />
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>
