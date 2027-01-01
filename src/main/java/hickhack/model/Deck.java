@@ -1,5 +1,7 @@
 package hickhack.model;
 
+import java.util.IdentityHashMap;
+import java.util.Set;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -67,4 +69,37 @@ public final class Deck {
     public boolean isEmpty() {
         return cards.isEmpty();
     }
+
+    /**
+     * Refills an exhausted deck using discarded cards.
+     * GameState is responsible for removing cards from discard.
+     */
+    void refillFromDiscard(List<Card> discarded) {
+        Objects.requireNonNull(discarded);
+
+        if (!cards.isEmpty()) {
+            throw new IllegalStateException(
+                    "Cannot refill a non-empty deck");
+        }
+
+        Set<Card> unique =
+                Collections.newSetFromMap(new IdentityHashMap<>());
+
+        for (Card card : discarded) {
+            Objects.requireNonNull(card);
+
+            if (!unique.add(card)) {
+                throw new IllegalArgumentException(
+                        "Duplicate card in discard pile");
+            }
+        }
+
+        cards.addAll(discarded);
+        shuffle();
+    }
+
+    List<Card> cardsSnapshot() {
+        return List.copyOf(cards);
+    }
+
 }

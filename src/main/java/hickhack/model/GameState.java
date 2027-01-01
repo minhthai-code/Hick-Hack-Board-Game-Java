@@ -19,15 +19,18 @@ public final class GameState {
     private final List<Card> playedCards = new ArrayList<>();
     private final List<Card> discardPile = new ArrayList<>();
 
+    // Tracks the deck after discarded cards are reshuffled into it.
+    private Deck reshuffledDeck;
+
     public GameState(List<Player> players) {
-        Objects.requireNonNull(players);
+        Objects.requireNonNull(players, "Players cannot be null");
 
         if (players.isEmpty()) {
             throw new IllegalArgumentException("No players");
         }
 
         for (Player player : players) {
-            Objects.requireNonNull(player);
+            Objects.requireNonNull(player, "Player cannot be null");
 
             if (!this.players.add(player)) {
                 throw new IllegalArgumentException(
@@ -36,11 +39,16 @@ public final class GameState {
         }
     }
 
+    /**
+     * Removes a card from the player's hand
+     * and registers it as a played card.
+     */
     public Card playCard(Player player, int handIndex) {
-        Objects.requireNonNull(player);
+        Objects.requireNonNull(player, "Player cannot be null");
 
         if (!players.contains(player)) {
-            throw new IllegalArgumentException("Unknown player");
+            throw new IllegalArgumentException(
+                    "Unknown player");
         }
 
         List<Card> hand = player.getHand();
@@ -50,12 +58,10 @@ public final class GameState {
                     "Invalid card index");
         }
 
-        Card card = hand.get(handIndex);
-
-        if (trackedCards.contains(card)) {
-            throw new IllegalStateException(
-                    "Card already played");
-        }
+        // Check existing tracked cards before changing state.
+        // Previously discarded cards may legally be played again
+        // after being reshuffled and drawn.
+        verifyCardConservation();
 
         Card played = player.playCard(handIndex);
 
@@ -66,20 +72,24 @@ public final class GameState {
     }
 
     /**
-     * Finalizes every played card.
-     * Captured birds go to a Fox player's score pile.
-     * All other played cards go to the discard pile.
+     * Finishes the current round.
+     *
+     * Captured Bird cards go to the capturing player's
+     * score pile. All other played cards are discarded.
      */
     public void finishRound(Map<Card, Player> capturedBy) {
-        Objects.requireNonNull(capturedBy);
+        Objects.requireNonNull(
+                capturedBy, "Capture results cannot be null");
 
-        // Validate before changing any card destination.
-        for (Map.Entry<Card, Player> entry
-                : capturedBy.entrySet()) {
+        // Validate all capture results before changing state.
+        for (Map.Entry<Card, Player> entry :
+                capturedBy.entrySet()) {
 
-            Card card = Objects.requireNonNull(entry.getKey());
+            Card card = Objects.requireNonNull(
+                    entry.getKey(), "Captured card cannot be null");
+
             Player captor = Objects.requireNonNull(
-                    entry.getValue());
+                    entry.getValue(), "Captor cannot be null");
 
             if (!playedCards.contains(card)) {
                 throw new IllegalArgumentException(
@@ -99,6 +109,7 @@ public final class GameState {
 
         verifyCardConservation();
 
+        // Move every played card to exactly one destination.
         for (Card card : playedCards) {
             Player captor = capturedBy.get(card);
 
@@ -110,33 +121,101 @@ public final class GameState {
         }
 
         playedCards.clear();
+
         verifyCardConservation();
     }
 
+    /**
+     * HHD-022:
+     * Moves cards from the discard pile into an empty deck.
+     *
+     * Captured cards are never reshuffled because they
+     * remain in the players' score piles.
+     *
+     * @return the number of cards moved into the deck
+     */
+    public int reshuffleDiscardInto(Deck deck) {
+        Objects.requireNonNull(
+                deck, "Deck cannot be null");
+
+        if (!deck.isEmpty()) {
+            throw new IllegalStateException(
+                    "Deck must be empty before reshuffling");
+        }
+
+        // Continue using the same deck after its first refill.
+        if (reshuffledDeck != null && reshuffledDeck != deck) {
+            throw new IllegalArgumentException(
+                    "A different deck is already being tracked");
+        }
+
+        verifyCardConservation();
+
+        // Nothing to recycle.
+        if (discardPile.isEmpty()) {
+            return 0;
+        }
+
+        int moved = discardPile.size();
+
+        // Deck validates the cards and shuffles them.
+        deck.refillFromDiscard(discardPile);
+
+        // Record the deck before verifying card conservation.
+        reshuffledDeck = deck;
+
+        // Remove cards from discard after transferring them.
+        discardPile.clear();
+
+        verifyCardConservation();
+
+        return moved;
+    }
+
+    /**
+     * Returns a read-only snapshot of discarded cards.
+     */
     public List<Card> getDiscardPile() {
         return List.copyOf(discardPile);
     }
 
+    /**
+     * Returns a read-only snapshot of cards awaiting
+     * end-of-round resolution.
+     */
     public List<Card> getPlayedCards() {
         return List.copyOf(playedCards);
     }
 
     /**
-     * Checks every card tracked since it was played.
-     * Each must exist in exactly one location.
+     * Verifies that every tracked card exists in
+     * exactly one location:
+     *
+     * - Played cards
+     * - Discard pile
+     * - Player hand
+     * - Player score pile
+     * - Reshuffled deck
+     *
+     * Each tracked card must appear exactly once.
      */
     public void verifyCardConservation() {
+
         Map<Card, Integer> counts = new IdentityHashMap<>();
 
+        // Cards still awaiting resolution.
         for (Card card : playedCards) {
             countTracked(counts, card);
         }
 
+        // Cards discarded after a completed round.
         for (Card card : discardPile) {
             countTracked(counts, card);
         }
 
+        // Cards in player hands and score piles.
         for (Player player : players) {
+
             for (Card card : player.getHand()) {
                 countTracked(counts, card);
             }
@@ -148,7 +227,17 @@ public final class GameState {
             }
         }
 
+        // HHD-022: Include recycled cards currently in the deck.
+        if (reshuffledDeck != null) {
+
+            for (Card card : reshuffledDeck.cardsSnapshot()) {
+                countTracked(counts, card);
+            }
+        }
+
+        // Every tracked card must exist in exactly one place.
         for (Card card : trackedCards) {
+
             if (counts.getOrDefault(card, 0) != 1) {
                 throw new IllegalStateException(
                         "Card missing or duplicated");
@@ -156,8 +245,14 @@ public final class GameState {
         }
     }
 
+    /**
+     * Counts a card using object identity.
+     * Two distinct cards with the same color and value
+     * must still be treated as different physical cards.
+     */
     private void countTracked(
-            Map<Card, Integer> counts, Card card) {
+            Map<Card, Integer> counts,
+            Card card) {
 
         if (trackedCards.contains(card)) {
             counts.merge(card, 1, Integer::sum);
